@@ -22,21 +22,12 @@ title: Octane-Sec.
       {% for post in site.posts %}
       <a href="{{ post.url | relative_url }}" class="p-4 border border-gray-700 hover:border-green-400 block transition">
         <span class="text-green-400 font-mono">{{ post.date | date: "%Y-%m-%d" }}</span> — {{ post.title }}
-        <p>{{ post.content | strip_html | truncatewords:50 }}</p>
+        <p>{{ post.content | strip_html | truncatewords:20 }}</p>
       </a>
       {% endfor %}
     </div>
   </section>
 
-  <section id="contact" class="py-24 px-4 max-w-2xl mx-auto">
-    <h3 class="text-3xl font-semibold mb-6 glow text-center">Contact Me</h3>
-    <form id="contactForm" class="space-y-6 text-left">
-      <input type="text" name="name" placeholder="Your name" class="w-full px-4 py-3 bg-black border border-gray-700 text-white focus:border-green-400 outline-none" />
-      <textarea name="message" required placeholder="Your message..." rows="6" class="w-full px-4 py-3 bg-black border border-gray-700 text-white focus:border-green-400 outline-none"></textarea>
-      <button type="submit" class="w-full sm:w-auto px-6 py-3 border border-green-400 text-green-400 font-mono rounded-md hover:bg-green-400 hover:text-black transition">Send Message</button>
-    </form>
-    <p id="formSuccess" class="text-green-400 font-mono mt-6 text-center opacity-0 transition-opacity duration-1000">✅ Message sent!</p>
-  </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
@@ -44,31 +35,10 @@ title: Octane-Sec.
   const typeTarget = document.querySelector('#typewriter');
   if (typeTarget) {
     new Typed('#typewriter', {
-      strings: ['Hi', 'I am Octane', 'This is my hacking blog.', 'I like coding', 'Metal & Hard Rock', 'Gaming mainly RPG and FPS','And everything about Hacking ,RE & Malware Analysis '],
+      strings: ['Hi', 'I am Octane', 'This is my hacking blog', 'I like Reversing', 'Metal & Hard Rock', 'Gaming',],
       typeSpeed: 50,
       backSpeed: 50,
       loop: true
-    });
-  }
-
-  // Formspree Handler
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const successMsg = document.getElementById('formSuccess');
-      try {
-        const res = await fetch("https://formspree.io/f/manjpwnr", {
-          method: "POST",
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(contactForm)
-        });
-        if (res.ok) {
-          successMsg.style.opacity = "1";
-          contactForm.reset();
-          setTimeout(() => { successMsg.style.opacity = "0"; }, 3000);
-        }
-      } catch (err) { console.error("Form error:", err); }
     });
   }
 </script>
