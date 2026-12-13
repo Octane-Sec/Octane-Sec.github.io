@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <title>{% if page.title %}{{ page.title }} | VoidSec{% else %}voidsec{% endif %}</title>
+  <title>Octane-Sec</title>
   
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   
@@ -28,20 +28,14 @@
       color: #00ff00; 
       transition: all 0.2s ease-in-out; 
     }
-    /* Add this to handle vertical spacing for injected content */
     main { min-height: 80vh; }
   </style>
 </head>
 <body class="overflow-x-hidden">
   <nav class="fixed top-0 left-0 w-full z-50 flex flex-wrap justify-between items-center p-4 border-b border-gray-700 bg-black/80 backdrop-blur">
     <h1 class="text-green-400 text-xl font-bold glow">
-      <a href="{{ '/' | relative_url }}">voidsec</a>
+      <a href="{{ '/' | relative_url }}">Octane-Sec</a>
     </h1>
-    <ul class="flex gap-4 text-sm">
-      <li><a href="{{ '/about' | relative_url }}" class="hover-glow">About</a></li>
-      <li><a href="{{ '/' | relative_url }}" class="hover-glow">Logs</a></li>
-      <li><a href="{{ '/' | relative_url }}" class="hover-glow">Contact</a></li>
-    </ul>
   </nav>
 
   <main class="pt-24 min-h-screen">
